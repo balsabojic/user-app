@@ -1,0 +1,86 @@
+<p-dialog
+  [header]="'Invite New User'"
+  [visible]="visible"
+  [modal]="true"
+  [style]="{ width: '500px' }"
+  [draggable]="false"
+  [resizable]="false"
+  (onHide)="onHide()"
+>
+  <div class="flex flex-col gap-6 py-2">
+    <div class="flex flex-col gap-2">
+      <label for="firstName" class="font-semibold text-sm">First Name</label>
+      <input
+        id="firstName"
+        type="text"
+        pInputText
+        [ngModel]="inviteForm().firstName"
+        (ngModelChange)="updateFirstName($event)"
+        class="w-full"
+        placeholder="Enter first name"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="lastName" class="font-semibold text-sm">Last Name</label>
+      <input
+        id="lastName"
+        type="text"
+        pInputText
+        [ngModel]="inviteForm().lastName"
+        (ngModelChange)="updateLastName($event)"
+        class="w-full"
+        placeholder="Enter last name"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="email" class="font-semibold text-sm">Email</label>
+      <input
+        id="email"
+        type="email"
+        pInputText
+        [ngModel]="inviteForm().email"
+        (ngModelChange)="updateEmail($event)"
+        class="w-full"
+        placeholder="Enter email address"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="password" class="font-semibold text-sm">Password</label>
+      <p-password
+        id="password"
+        [ngModel]="inviteForm().password"
+        (ngModelChange)="updatePassword($event)"
+        [toggleMask]="true"
+        [feedback]="false"
+        styleClass="w-full"
+        inputStyleClass="w-full"
+        placeholder="Enter password"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="role" class="font-semibold text-sm">Role</label>
+      <p-select
+        id="role"
+        [options]="roleOptions"
+        [ngModel]="inviteForm().role"
+        (ngModelChange)="updateRole($event)"
+        placeholder="Select a role"
+        styleClass="w-full"
+      />
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Cancel" icon="pi pi-times" (onClick)="onCancel()" styleClass="p-button-text" />
+    <p-button
+      label="Invite User"
+      icon="pi pi-user-plus"
+      (onClick)="onInvite()"
+      [disabled]="!isFormValid()"
+    />
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,71 @@
+<div class="flex justify-center items-center min-h-screen p-4">
+  <p-card class="w-full max-w-[450px]">
+    <ng-template pTemplate="header">
+      <div class="pt-6 px-6">
+        <h2 class="m-0 text-[1.75rem] font-semibold text-center">Login</h2>
+      </div>
+    </ng-template>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-6 py-4">
+      @if (errorMessage()) {
+        <p-message severity="error" [text]="errorMessage()!" styleClass="w-full" />
+      }
+
+      <p-floatlabel>
+        <input
+          id="email"
+          type="email"
+          pInputText
+          formControlName="email"
+          class="w-full"
+          [class.ng-invalid]="email?.invalid && email?.touched"
+          [class.ng-dirty]="email?.touched"
+        />
+        <label for="email">Email</label>
+      </p-floatlabel>
+      @if (email?.invalid && email?.touched) {
+        <small class="text-red-500 block mt-1">
+          @if (email?.errors?.['required']) {
+            Email is required
+          }
+          @if (email?.errors?.['email']) {
+            Please enter a valid email
+          }
+        </small>
+      }
+
+      <p-floatlabel>
+        <p-password
+          id="password"
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+          [class.ng-invalid]="password?.invalid && password?.touched"
+          [class.ng-dirty]="password?.touched"
+        />
+        <label for="password">Password</label>
+      </p-floatlabel>
+      @if (password?.invalid && password?.touched) {
+        <small class="text-red-500 block mt-1">
+          @if (password?.errors?.['required']) {
+            Password is required
+          }
+          @if (password?.errors?.['minlength']) {
+            Password must be at least 6 characters
+          }
+        </small>
+      }
+
+      <p-button
+        type="submit"
+        [label]="isSubmitting() ? 'Logging in...' : 'Login'"
+        [loading]="isSubmitting()"
+        [disabled]="isSubmitting()"
+        styleClass="w-full"
+        severity="primary"
+      />
+    </form>
+  </p-card>
+</div>

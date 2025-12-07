@@ -1,0 +1,99 @@
+<app-user-profile />
+
+<div class="p-4">
+  <p-card>
+    <ng-template pTemplate="header">
+      <div class="p-6">
+        <h2 class="m-0 text-2xl font-semibold">Users Dashboard</h2>
+      </div>
+    </ng-template>
+
+    <p-table
+      [value]="users()"
+      [loading]="loading()"
+      styleClass="p-datatable-striped"
+      [tableStyle]="{ 'min-width': '50rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Created At</th>
+          @if (isAdmin()) {
+            <th style="width: 8rem">Actions</th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-user>
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.firstName }}</td>
+          <td>{{ user.lastName }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span
+              [class]="
+                user.role === 'admin'
+                  ? 'px-2 py-1 rounded bg-blue-100 text-blue-800'
+                  : 'px-2 py-1 rounded bg-gray-100 text-gray-800'
+              "
+            >
+              {{ user.role }}
+            </span>
+          </td>
+          <td>{{ user.createdAt | date: 'short' }}</td>
+          @if (isAdmin()) {
+            <td>
+              <div class="flex gap-2 justify-center">
+                <p-button
+                  label="Edit"
+                  [rounded]="true"
+                  severity="info"
+                  (onClick)="openEditDialog(user)"
+                />
+              </div>
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td [attr.colspan]="isAdmin() ? 7 : 6" class="text-center">No users found</td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    @if (isAdmin()) {
+      <div class="mt-4">
+        <p-button
+          label="Invite New User"
+          icon="pi pi-user-plus"
+          severity="success"
+          (onClick)="openInviteDialog()"
+        />
+      </div>
+    }
+  </p-card>
+
+  <!-- Edit User Dialog -->
+  <app-edit-user-dialog
+    [visible]="showDialog()"
+    [user]="editingUser()"
+    (visibleChange)="showDialog.set($event)"
+    (save)="onSaveUser($event)"
+    (cancel)="closeDialog()"
+  />
+
+  <!-- Invite User Dialog -->
+  <app-invite-user-dialog
+    [visible]="showInviteDialog()"
+    (visibleChange)="showInviteDialog.set($event)"
+    (invite)="onInviteUser($event)"
+    (cancel)="closeInviteDialog()"
+  />
+</div>
